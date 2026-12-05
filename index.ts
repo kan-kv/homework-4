@@ -46,7 +46,7 @@ function validateOrder(order: Order): string | null {
     
     if (!Number.isFinite(order.price) || order.price < 0) {
         return`Ошибка заказа «${order.title}»: цена должна быть неотрицательным конечным числом`
-    }
+    } 
 
     return null
 }
