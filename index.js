@@ -28,7 +28,7 @@ function validateOrder(order) {
     if (order.quantity < 1) {
         return `Ошибка заказа «${order.title}»: количество должно быть целым числом больше 0`;
     }
-    else if (order.price <= 0) {
+    if (!Number.isFinite(order.price) || order.price < 0) {
         return `Ошибка заказа «${order.title}»: цена должна быть неотрицательным конечным числом`;
     }
     return null;
